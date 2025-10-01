@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petshop Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Petshop Online</div>
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#" onclick="showCatalog()">Katalog</a></li>
+                        <li class="user-only hidden"><a href="#" onclick="showAddProduct()">Tambah Produk</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info" id="userInfo">
+                    <span id="welcomeMsg" class="user-only hidden"></span>
+                    <button class="btn btn-secondary user-only hidden" onclick="logout()">Logout</button>
+                    <button class="btn btn-primary guest-only" onclick="showLogin()">Login</button>
+                    <button class="btn btn-success guest-only" onclick="showRegister()">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Auth Forms -->
+        <div id="authSection" class="auth-container">
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Masuk ke Petshop Online</h2>
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username:</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
+                </form>
+                <div class="auth-links">
+                    <p>Belum punya akun? <a href="#" onclick="showRegister()">Daftar di sini</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form hidden">
+                <h2>Daftar Akun Baru</h2>
+                <form onsubmit="register(event)">
+                    <div class="form-group">
+                        <label for="regUsername">Username:</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email:</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password:</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%;">Daftar</button>
+                </form>
+                <div class="auth-links">
+                    <p>Sudah punya akun? <a href="#" onclick="showLogin()">Masuk di sini</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="hidden">
+            <div class="main-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <h3>Pencarian & Filter</h3>
+                    <input type="text" class="search-box" id="searchInput" placeholder="Cari produk..." oninput="filterProducts()">
+                    
+                    <div class="filter-group">
+                        <h4>Kategori</h4>
+                        <div class="category-filter" id="categoryFilter">
+                            <label><input type="checkbox" value="all" checked onchange="filterProducts()"> Semua</label>
+                            <label><input type="checkbox" value="makanan" onchange="filterProducts()"> Makanan</label>
+                            <label><input type="checkbox" value="obat" onchange="filterProducts()"> Obat</label>
+                            <label><input type="checkbox" value="mainan" onchange="filterProducts()"> Mainan</label>
+                            <label><input type="checkbox" value="aksesoris" onchange="filterProducts()"> Aksesoris</label>
+                            <label><input type="checkbox" value="perawatan" onchange="filterProducts()"> Perawatan</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="clearFilters()" style="width: 100%;">Reset Filter</button>
+                </aside>
+
+                <!-- Main Content Area -->
+                <div class="main-content">
+                    <div class="content-header">
+                        <h2>Katalog Produk</h2>
+                        <button class="btn btn-primary user-only hidden" onclick="showAddProduct()">Tambah Produk</button>
+                    </div>
+                    
+                    <div class="product-grid" id="productGrid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Detail Produk</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody">
+                <!-- Modal content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Petshop Online. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
